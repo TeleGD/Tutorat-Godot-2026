@@ -7,8 +7,10 @@
 [ext_resource type="PackedScene" uid="uid://c6v8itymtm2so" path="res://coin.tscn" id="5_kdubu"]
 [ext_resource type="Script" uid="uid://cpaabya2bthrj" path="res://label_coin.gd" id="6_kdubu"]
 [ext_resource type="Texture2D" uid="uid://cimut3oexrv26" path="res://assets/goomba.png" id="7_d21ai"]
+[ext_resource type="Script" uid="uid://b3qfinr37odvr" path="res://goomba.gd" id="7_rj586"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_p4h7j"]
+size = Vector2(12, 18)
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_q6r6c"]
 texture = ExtResource("4_0hol4")
@@ -51,20 +53,142 @@ texture = ExtResource("4_0hol4")
 physics_layer_0/collision_layer = 8
 sources/0 = SubResource("TileSetAtlasSource_q6r6c")
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_l0a1n"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rj586"]
+size = Vector2(14, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l0a1n"]
+
+[sub_resource type="Animation" id="Animation_rj586"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Goomba:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CollisionShape2D:disabled")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("%Hurtbox/CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_ir8iy"]
+resource_name = "death"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Goomba:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [2]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"queue_free"
+}]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CollisionShape2D:disabled")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("%Hurtbox/CollisionShape2D:disabled")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="Animation" id="Animation_4d7sh"]
+resource_name = "idle"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Goomba:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [0, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ir8iy"]
+_data = {
+&"RESET": SubResource("Animation_rj586"),
+&"death": SubResource("Animation_ir8iy"),
+&"idle": SubResource("Animation_4d7sh")
+}
 
 [node name="Node2D" type="Node2D" unique_id=1108073477]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=1578684144]
+position = Vector2(82, -24)
 collision_mask = 14
 script = ExtResource("1_0e48y")
 
 [node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=817429416]
 texture_filter = 1
+position = Vector2(0, -16)
 texture = ExtResource("1_wtcfe")
-hframes = 7
+hframes = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=2117303821]
+position = Vector2(0, -9)
 shape = SubResource("RectangleShape2D_p4h7j")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1994896221 node_paths=PackedStringArray("player")]
@@ -82,7 +206,7 @@ script = ExtResource("6_kdubu")
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1606967562]
 texture_filter = 1
-tile_map_data = PackedByteArray("AAD5/wIAAAAAAAAAAAD6/wIAAAAAAAAAAAD7/wIAAAAAAAAAAAD8/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAAAAAIAAAAAAAAAAAD//wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAABAAIAAAAAAAAAAAD5/wMAAAAAAAAAAAD6/wMAAAAAAAAAAAD6/wQAAAAAAAAAAAD7/wQAAAAAAAAAAAD8/wQAAAAAAAAAAAD7/wMAAAAAAAAAAAD5/wQAAAAAAAAAAAD9/wQAAAAAAAAAAAD+/wQAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAADAAAAAAACAAEAAAADAAEAAAACAAIAAAAEAAAAAAADAAEAAAAEAAEAAAADAAIAAAA=")
+tile_map_data = PackedByteArray("AAD5/wIAAAAAAAAAAAD6/wIAAAAAAAAAAAD7/wIAAAAAAAAAAAD8/wMAAAAAAAAAAAD9/wMAAAAAAAAAAAD+/wMAAAAAAAAAAAD//wMAAAAAAAAAAAAAAAMAAAAAAAAAAAABAAMAAAAAAAAAAAACAAMAAAAAAAAAAAADAAMAAAAAAAAAAAAEAAMAAAAAAAAAAAAFAAMAAAAAAAAAAAAGAAMAAAAAAAAAAAAGAAIAAAAAAAAAAAAFAAIAAAAAAAAAAAAEAAIAAAAAAAAAAAADAAIAAAAAAAAAAAACAAIAAAAAAAAAAAAAAAIAAAAAAAAAAAD//wIAAAAAAAAAAAD+/wIAAAAAAAAAAAD9/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAABAAIAAAAAAAAAAAD5/wMAAAAAAAAAAAD6/wMAAAAAAAAAAAD6/wQAAAAAAAAAAAD7/wQAAAAAAAAAAAD8/wQAAAAAAAAAAAD7/wMAAAAAAAAAAAD5/wQAAAAAAAAAAAD9/wQAAAAAAAAAAAD+/wQAAAAAAAAAAAD//wQAAAAAAAAAAAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAAAAAAAAAADAAQAAAAAAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAADAAAAAAACAAEAAAADAAEAAAACAAIAAAAEAAAAAAADAAEAAAAEAAEAAAADAAIAAAAHAAIAAAAAAAAAAAAHAAMAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAIAAAAAAAAAAAAIAAMAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAIAAAAAAAAAAAAJAAMAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAIAAAAAAAAAAAAKAAMAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAIAAAAAAAAAAAALAAMAAAAAAAAAAAALAAQAAAAAAAAAAAAMAAIAAAAAAAAAAAAMAAMAAAAAAAAAAAAMAAQAAAAAAAAAAAANAAIAAAAAAAAAAAANAAMAAAAAAAAAAAANAAQAAAAAAAAAAAAOAAIAAAAAAAAAAAAOAAMAAAAAAAAAAAAOAAQAAAAAAAAAAAAPAAIAAAAAAAAAAAAPAAMAAAAAAAAAAAAPAAQAAAAAAAAAAAAQAAIAAAAAAAAAAAAQAAMAAAAAAAAAAAAQAAQAAAAAAAAAAAARAAIAAAAAAAAAAAARAAMAAAAAAAAAAAARAAQAAAAAAAAAAAASAAIAAAAAAAAAAAASAAMAAAAAAAAAAAASAAQAAAAAAAAAAAATAAIAAAAAAAAAAAATAAMAAAAAAAAAAAATAAQAAAAAAAAAAAAUAAIAAAAAAAAAAAAUAAMAAAAAAAAAAAAUAAQAAAAAAAAAAAAVAAIAAAAAAAAAAAAVAAMAAAAAAAAAAAAVAAQAAAAAAAAAAAAWAAIAAAAAAAAAAAAWAAMAAAAAAAAAAAAWAAQAAAAAAAAAAAAXAAIAAAAAAAAAAAAXAAMAAAAAAAAAAAAXAAQAAAAAAAAAAAAYAAIAAAAAAAAAAAAYAAMAAAAAAAAAAAAYAAQAAAAAAAAAAAAOAAAAAAACAAEAAAAOAAEAAAACAAIAAAAPAAAAAAADAAEAAAAPAAEAAAADAAIAAAA=")
 tile_set = SubResource("TileSet_p4h7j")
 
 [node name="Area2D" parent="." unique_id=200544594 instance=ExtResource("5_kdubu")]
@@ -94,14 +218,28 @@ position = Vector2(37, -24)
 [node name="Area2D3" parent="." unique_id=341108859 instance=ExtResource("5_kdubu")]
 position = Vector2(15, -24)
 
-[node name="CharacterBody2D2" type="CharacterBody2D" parent="." unique_id=1902724738]
-position = Vector2(-28, -22)
+[node name="goomba" type="CharacterBody2D" parent="." unique_id=1902724738 node_paths=PackedStringArray("anim_player")]
+position = Vector2(142, -24)
 collision_layer = 2
 collision_mask = 9
+script = ExtResource("7_rj586")
+anim_player = NodePath("AnimationPlayer")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D2" unique_id=102947573]
-shape = SubResource("CircleShape2D_l0a1n")
+[node name="CollisionShape2D" type="CollisionShape2D" parent="goomba" unique_id=102947573]
+shape = SubResource("RectangleShape2D_rj586")
 
-[node name="Goomba" type="Sprite2D" parent="CharacterBody2D2" unique_id=1836830550]
+[node name="Goomba" type="Sprite2D" parent="goomba" unique_id=1836830550]
+texture_filter = 1
 texture = ExtResource("7_d21ai")
 hframes = 3
+
+[node name="Hurtbox" type="Area2D" parent="goomba" unique_id=2107359127]
+unique_name_in_owner = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="goomba/Hurtbox" unique_id=240953953]
+shape = SubResource("RectangleShape2D_l0a1n")
+debug_color = Color(0.99895614, 0, 0.16221741, 0.41960785)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="goomba" unique_id=419087265]
+libraries/ = SubResource("AnimationLibrary_ir8iy")
+autoplay = &"idle"
