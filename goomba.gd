@@ -1,3 +1,4 @@
+class_name Goomba
 extends CharacterBody2D
 
 
@@ -34,9 +35,20 @@ func _physics_process(delta: float) -> void:
 func on_body_entered(body : Node2D) :
 	var dif = self.global_position.y - body.global_position.y
 	if dif >= 0 :
-		anim_player.play("death")
-		is_dead = true
+		kill()
 	if dif < 0 :
 		print("mario meurt")
 		pass
 	pass
+
+func kill():
+	anim_player.play("death")
+	is_dead = true
+	
+	
+	
+	
+	
+	
+	
+	

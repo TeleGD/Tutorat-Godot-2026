@@ -4,6 +4,22 @@ extends CharacterBody2D
 const SPEED = 300.0
 const JUMP_VELOCITY = -400.0
 const gravity = 100
+@export var fireball : PackedScene
+
+#var jump_velocity : float
+#var jump_gravity : float
+#var jump_fall_gravity : float
+
+#func _ready() -> void:
+#	jump_velocity = (2.0 * player.JUMP_HEIGHT) / player.JUMP_TIME_TO_PEAK
+#	jump_gravity = (-2.0 * player.JUMP_HEIGHT) / (player.JUMP_TIME_TO_PEAK * player.JUMP_TIME_TO_PEAK)
+#	jump_fall_gravity = (-2.0 * player.JUMP_HEIGHT) / (player.JUMP_TIME_TO_DESCENT * player.JUMP_TIME_TO_DESCENT)
+
+func _process(delta: float) -> void:
+	if (Input.is_action_just_pressed("shoot")) :
+		var node = fireball.instantiate()
+		add_sibling(node)
+		node.position = self.position
 
 func _physics_process(delta: float) -> void:
 	# Add the gravity.
