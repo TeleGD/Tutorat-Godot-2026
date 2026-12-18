@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://b78jm7yb7ccgy"]
+
+[ext_resource type="Script" uid="uid://bgvipw4t7fuc5" path="res://player_state_machine/mario_state_machine.gd" id="1_jmlir"]
+[ext_resource type="PackedScene" uid="uid://cnmhoqid6f22g" path="res://scenes/fireball.tscn" id="2_x6gr4"]
+[ext_resource type="Texture2D" uid="uid://bk4wpecqsmkip" path="res://assets/mario.png" id="3_rusl4"]
+[ext_resource type="Script" uid="uid://c2ru3qhjym7ar" path="res://state_machine/state_machine.gd" id="4_x6gr4"]
+[ext_resource type="Script" uid="uid://cetrmqo6hp37a" path="res://player_state_machine/mario_fall.gd" id="5_jmlir"]
+[ext_resource type="Script" uid="uid://cq8w5vold5oc4" path="res://player_state_machine/mario_idle.gd" id="6_18e38"]
+[ext_resource type="Script" uid="uid://c28t5p8wnlnhn" path="res://player_state_machine/mario_jump.gd" id="7_dcyck"]
+[ext_resource type="Script" uid="uid://duiocmq0252c1" path="res://player_state_machine/mario_run.gd" id="8_j5lyt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p4h7j"]
+size = Vector2(12, 18)
+
+[sub_resource type="Animation" id="Animation_rj586"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_4d7sh"]
+resource_name = "idle"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_ir8iy"]
+resource_name = "jump"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [5]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:scale")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1, 1), Vector2(0.8, 1.3), Vector2(1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_hqns4"]
+resource_name = "run"
+length = 0.4
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.39383593),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"update": 1,
+"values": [1, 2, 3, 2, 1]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hqns4"]
+_data = {
+&"RESET": SubResource("Animation_rj586"),
+&"idle": SubResource("Animation_4d7sh"),
+&"jump": SubResource("Animation_ir8iy"),
+&"run": SubResource("Animation_hqns4")
+}
+
+[node name="Mario" type="CharacterBody2D" unique_id=2013952364 node_paths=PackedStringArray("sprite", "anim")]
+collision_mask = 14
+script = ExtResource("1_jmlir")
+acc = 3600.0
+fireball = ExtResource("2_x6gr4")
+sprite = NodePath("Sprite2D")
+JUMP_TIME_TO_PEAK = 0.4
+JUMP_TIME_TO_DESCENT = 0.35
+JUMP_HEIGHT = 64.0
+anim = NodePath("AnimationPlayer")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=629483]
+texture_filter = 1
+position = Vector2(0, -16)
+texture = ExtResource("3_rusl4")
+hframes = 12
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1448975708]
+position = Vector2(0, -9)
+shape = SubResource("RectangleShape2D_p4h7j")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=136161402]
+libraries/ = SubResource("AnimationLibrary_hqns4")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=761603796]
+
+[node name="StateMachine" type="Node" parent="." unique_id=1428602449 node_paths=PackedStringArray("initial_state")]
+script = ExtResource("4_x6gr4")
+initial_state = NodePath("MarioIdle")
+metadata/_custom_type_script = "uid://c2ru3qhjym7ar"
+
+[node name="MarioFall" type="Node" parent="StateMachine" unique_id=1082400770]
+script = ExtResource("5_jmlir")
+metadata/_custom_type_script = "uid://cetrmqo6hp37a"
+
+[node name="MarioIdle" type="Node" parent="StateMachine" unique_id=1084033896]
+script = ExtResource("6_18e38")
+metadata/_custom_type_script = "uid://cq8w5vold5oc4"
+
+[node name="MarioJump" type="Node" parent="StateMachine" unique_id=408826962]
+script = ExtResource("7_dcyck")
+metadata/_custom_type_script = "uid://c28t5p8wnlnhn"
+
+[node name="MarioRun" type="Node" parent="StateMachine" unique_id=1597815522]
+script = ExtResource("8_j5lyt")
+metadata/_custom_type_script = "uid://duiocmq0252c1"

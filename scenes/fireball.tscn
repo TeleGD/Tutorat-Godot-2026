@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://cnmhoqid6f22g"]
+
+[ext_resource type="Script" uid="uid://dkawc57dl2pgv" path="res://fireball.gd" id="1_olwj8"]
+[ext_resource type="Texture2D" uid="uid://b8f0ofv5ujm0h" path="res://assets/koopa.png" id="1_sf4mh"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_p4h7j"]
+
+[node name="Fireball" type="Area2D" unique_id=1431569283]
+collision_layer = 2
+collision_mask = 2
+script = ExtResource("1_olwj8")
+speed = 50.59
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1497970859]
+shape = SubResource("CircleShape2D_p4h7j")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1472845944]
+texture_filter = 1
+texture = ExtResource("1_sf4mh")
+hframes = 3
